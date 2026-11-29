@@ -5754,8 +5754,9 @@ indent = { tab-width = 2, unit = "  " }
 language-servers = ["orac-lsp"]
 
 # A research file written by `hresearch render`: an answer card, option matrix
-# or mechanism figure. Its snippet is injected as Rust; goto-definition on a
-# link or a [k] ref opens it in the browser.
+# or mechanism figure. Its snippet is injected as the language its link line
+# names, else Rust; goto-definition on a link or a [k] ref opens it in the
+# browser.
 [[language]]
 name = "hresearch"
 scope = "source.hresearch"
