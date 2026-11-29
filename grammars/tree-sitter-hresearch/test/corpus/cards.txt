@@ -1,136 +1,163 @@
 ================================================================================
-Snippet lines, blank one included, parse as code ending before the frame
+A card's slots start at the line start and continue on indented lines
 ================================================================================
 
-┌ how do I spawn?                  2026-09-24 ┐
-│ verdict  Spawn it [1]                        │
-│ snippet  fn setup(mut c: Commands) {         │
-│              // spawns one                   │
-│                                              │
-│          }                                   │
-│          ↳ https://x.rs/a#L1-L4 [1]          │
-│ breaks   "Only once."                        │
-│          — https://x.rs/a [1]                │
-│ source   [1] https://x.rs/a                  │
-└──────────────────────────────────────────────┘
+how do I spawn?  2026-09-24
+
+verdict  Spawn it with "commands.spawn" [1]
+         Or defer it [unsourced]
+how      1. Take Commands [1]
+         2. Call spawn [1]
+source   [1] https://x.rs/a
 
 --------------------------------------------------------------------------------
 
 (source_file
   (card
     (card_header
-      (frame)
       (question
         (word)
         (word)
         (word)
         (word))
-      (date)
-      (frame))
+      (date))
     (slot
-      (frame)
       (label)
       (word)
       (word)
-      (ref)
-      (frame))
-    (snippet_slot
-      (frame)
-      (label)
-      (code)
-      (frame)
-      (code_break)
-      (frame)
-      (code)
-      (frame)
-      (code_break)
-      (frame)
-      (frame)
-      (code_break)
-      (frame)
-      (code)
-      (frame)
-      (code_break)
-      (frame)
-      (link_arrow)
-      (url)
-      (ref)
-      (frame))
-    (slot
-      (frame)
-      (label)
+      (word)
       (quote)
-      (frame)
-      (frame)
-      (dash)
-      (url)
       (ref)
-      (frame))
-    (slot
-      (frame)
-      (label)
-      (ref)
-      (url)
-      (frame))
-    (card_footer
-      (frame))))
-
-================================================================================
-An empty snippet is text, not Rust
-================================================================================
-
-┌ how do I spawn?                  2026-09-24 ┐
-│ verdict  empty: nothing found                │
-│ how      1. Look [unsourced]                 │
-│ snippet  empty: no example exists            │
-│ source   empty: no sources cited             │
-└──────────────────────────────────────────────┘
-
---------------------------------------------------------------------------------
-
-(source_file
-  (card
-    (card_header
-      (frame)
-      (question
-        (word)
-        (word)
-        (word)
-        (word))
-      (date)
-      (frame))
-    (slot
-      (frame)
-      (label)
-      (empty_marker)
       (word)
       (word)
-      (frame))
+      (word)
+      (ref))
     (slot
-      (frame)
       (label)
       (list_marker)
       (word)
+      (word)
       (ref)
-      (frame))
-    (snippet_slot
-      (frame)
-      (label)
-      (empty_marker)
+      (list_marker)
       (word)
       (word)
-      (word)
-      (frame))
+      (ref))
     (slot
-      (frame)
       (label)
-      (empty_marker)
-      (word)
-      (word)
-      (word)
-      (frame))
-    (card_footer
-      (frame))))
+      (ref)
+      (url))))
+
+================================================================================
+Snippet lines, blank one included, are code up to the link line
+================================================================================
+
+how do I spawn?  2026-09-24
+
+snippet  fn setup(mut c: Commands) {
+             // spawns one
+
+         }
+         ↳ https://x.rs/a#L1-L4 [1]
+source   [1] https://x.rs/a
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (card
+    (card_header
+      (question
+        (word)
+        (word)
+        (word)
+        (word))
+      (date))
+    (snippet_slot
+      (label)
+      (code)
+      (code_break)
+      (code)
+      (code_break)
+      (code_break)
+      (code)
+      (code_break)
+      (snippet_link
+        (link_arrow)
+        (url)
+        (ref)))
+    (slot
+      (label)
+      (ref)
+      (url))))
+
+================================================================================
+A snippet's link line names its language, or marks it composed
+================================================================================
+
+how do I pin bevy?  2026-11-29
+
+snippet
+         [dependencies]
+         bevy = "0.20"
+         ↳ toml · composed [1]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (card
+    (card_header
+      (question
+        (word)
+        (word)
+        (word)
+        (word)
+        (word))
+      (date))
+    (snippet_slot
+      (label)
+      (code_break)
+      (code)
+      (code_break)
+      (code)
+      (code_break)
+      (snippet_link
+        (link_arrow)
+        (language)
+        (composed)
+        (ref)))))
+
+================================================================================
+A breaks quote keeps its inner quotes and runs on over unindented lines
+================================================================================
+
+how do I sense?  2026-11-17
+
+breaks   "A "sensor" is a trigger."
+         — https://x.rs/a [1]
+         "Colliders only detect contacts and
+generate collision events."
+         — https://x.rs/b [2]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (card
+    (card_header
+      (question
+        (word)
+        (word)
+        (word)
+        (word))
+      (date))
+    (breaks_slot
+      (label)
+      (quote)
+      (dash)
+      (url)
+      (ref)
+      (quote)
+      (dash)
+      (url)
+      (ref))))
 
 ================================================================================
 A matrix names its criteria at line start only
