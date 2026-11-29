@@ -3,16 +3,18 @@
  *   writes — syntax highlighting only. Whether a file is valid is
  *   `hresearch check`'s question, never this grammar's.
  *
- *   A file is a boxed answer card, or a sheet (option matrix or mechanism
- *   figure) opening with a `question:` line. A card's snippet lines are
- *   exposed as `code` and `code_break` nodes for the Rust injection.
+ *   A file is an answer card, or a sheet (option matrix or mechanism figure)
+ *   opening with a `question:` line. A card's slots start with their label at
+ *   the line start and continue on indented lines. Its snippet lines and line
+ *   breaks are `code` and `code_break` nodes, and a `language` field on the
+ *   snippet's `↳` line holds the language it names, when it names one.
  * @license MIT
  */
 
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-const CARD_WORD = /[^\s─-╿]+/;
+const WORD = /\S+/;
 const SHEET_WORD = /[^\s|+\/\\<>^=#←-⇿─-◿]+/;
 const DRAWING = /[|+\/\\<>^=#←-⇿─-◿]+/;
 
@@ -25,72 +27,62 @@ module.exports = grammar({
     source_file: ($) => seq(repeat($._nl), choice($.card, $.sheet)),
 
     _nl: ($) => token(/\r?\n/),
+    _indented_nl: ($) => token(/\r?\n[ \t]+/),
 
     card: ($) =>
       seq(
         $.card_header,
-        repeat(choice($.slot, $.snippet_slot)),
-        $.card_footer,
+        repeat($._nl),
+        repeat1(choice($.slot, $.breaks_slot, $.snippet_slot)),
         repeat($._nl),
       ),
 
-    card_header: ($) =>
-      seq(
-        alias("┌", $.frame),
-        $.question,
-        $.date,
-        alias("┐", $.frame),
-        $._nl,
-      ),
-    question: ($) => repeat1(alias(CARD_WORD, $.word)),
+    card_header: ($) => seq($.question, $.date, $._nl),
+    question: ($) => repeat1(alias(WORD, $.word)),
     date: ($) => token(prec(5, /\d{4}-\d{2}-\d{2}/)),
 
-    card_footer: ($) =>
-      seq(alias(token(seq("└", /─+/, "┘")), $.frame)),
-
-    _open_label: ($) => alias(token(prec(3, "│ ")), $.frame),
-    _open_row: ($) => alias(token(prec(3, /│ {2,}/)), $.frame),
-    _close: ($) => alias("│", $.frame),
-
-    slot: ($) => seq($._label_line, repeat($._text_line)),
-    _label_line: ($) =>
+    slot: ($) =>
       seq(
-        $._open_label,
         $.label,
         repeat($._inline),
-        $._close,
+        repeat(seq($._indented_nl, repeat($._inline))),
         $._nl,
       ),
-    _text_line: ($) =>
-      seq($._open_row, repeat($._inline), $._close, $._nl),
-    label: ($) =>
-      token(prec(5, choice("verdict", "how", "breaks", "source"))),
+    label: ($) => token(prec(5, choice("verdict", "how", "source"))),
+
+    breaks_slot: ($) =>
+      seq(
+        alias(token(prec(5, "breaks")), $.label),
+        $._breaks_line,
+        repeat(seq($._indented_nl, $._breaks_line)),
+        $._nl,
+      ),
+    _breaks_line: ($) =>
+      choice(
+        alias(token(prec(4, /"([^\r\n]|\r?\n\S)*"/)), $.quote),
+        seq($.dash, repeat(choice($.url, $.ref, alias(WORD, $.word)))),
+      ),
 
     snippet_slot: ($) =>
       seq(
-        $._open_label,
         alias(token(prec(5, "snippet")), $.label),
-        choice(
-          seq($.empty_marker, repeat($._inline), $._close, $._nl),
-          seq(
-            optional($.code),
-            $._close,
-            alias($._nl, $.code_break),
-            repeat($._code_line),
-            $._link_line,
-          ),
-        ),
-      ),
-    _code_line: ($) =>
-      seq(
-        $._open_row,
         optional($.code),
-        $._close,
-        alias($._nl, $.code_break),
+        repeat(seq($._code_break, optional($.code))),
+        $.snippet_link,
+        $._nl,
       ),
-    code: ($) => token(prec(1, /[^│↳\s]([^│\r\n]*[^│\s])?/)),
-    _link_line: ($) =>
-      seq($._open_row, $.link_arrow, repeat($._inline), $._close, $._nl),
+    _code_break: ($) =>
+      choice(alias($._indented_nl, $.code_break), alias($._nl, $.code_break)),
+    code: ($) => token(prec(1, /[^↳\s][^\r\n]*/)),
+    snippet_link: ($) =>
+      seq(
+        $.link_arrow,
+        optional(seq(field("language", $.language), "·")),
+        choice($.url, alias(token(prec(5, "composed")), $.composed)),
+        optional($.ref),
+      ),
+    language: ($) => token(prec(3, /[A-Za-z][A-Za-z0-9_+#-]*/)),
+    link_arrow: ($) => token(prec(5, "↳")),
 
     _inline: ($) =>
       choice(
@@ -98,25 +90,21 @@ module.exports = grammar({
         $.ref,
         $.quote,
         $.list_marker,
-        $.link_arrow,
         $.dash,
-        $.empty_marker,
-        alias(CARD_WORD, $.word),
+        alias(WORD, $.word),
       ),
-    url: ($) => token(prec(5, /https?:\/\/[^\s│]+/)),
+    url: ($) => token(prec(5, /https?:\/\/\S+/)),
     ref: ($) => token(prec(5, /\[(\d+|unsourced)\]/)),
-    quote: ($) => token(prec(4, /"[^"\r\n│]*"/)),
+    quote: ($) => token(prec(4, /"[^"\r\n]*"/)),
     list_marker: ($) => token(prec(5, /\d+\./)),
-    link_arrow: ($) => token(prec(5, "↳")),
     dash: ($) => token(prec(5, "—")),
-    empty_marker: ($) => token(prec(6, "empty:")),
 
     sheet: ($) =>
       seq($.sheet_question, repeat(choice($._nl, $.sheet_line))),
     sheet_question: ($) =>
       seq(
         alias(token(prec(5, "question:")), $.label),
-        alias(repeat1(alias(CARD_WORD, $.word)), $.question),
+        alias(repeat1(alias(WORD, $.word)), $.question),
         $._nl,
       ),
     sheet_line: ($) =>

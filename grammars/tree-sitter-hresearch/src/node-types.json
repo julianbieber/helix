@@ -1,5 +1,40 @@
 [
   {
+    "type": "breaks_slot",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "dash",
+          "named": true
+        },
+        {
+          "type": "label",
+          "named": true
+        },
+        {
+          "type": "quote",
+          "named": true
+        },
+        {
+          "type": "ref",
+          "named": true
+        },
+        {
+          "type": "url",
+          "named": true
+        },
+        {
+          "type": "word",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "card",
     "named": true,
     "fields": {},
@@ -8,7 +43,7 @@
       "required": true,
       "types": [
         {
-          "type": "card_footer",
+          "type": "breaks_slot",
           "named": true
         },
         {
@@ -27,21 +62,6 @@
     }
   },
   {
-    "type": "card_footer",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "frame",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "card_header",
     "named": true,
     "fields": {},
@@ -51,10 +71,6 @@
       "types": [
         {
           "type": "date",
-          "named": true
-        },
-        {
-          "type": "frame",
           "named": true
         },
         {
@@ -161,19 +177,7 @@
           "named": true
         },
         {
-          "type": "empty_marker",
-          "named": true
-        },
-        {
-          "type": "frame",
-          "named": true
-        },
-        {
           "type": "label",
-          "named": true
-        },
-        {
-          "type": "link_arrow",
           "named": true
         },
         {
@@ -200,6 +204,44 @@
     }
   },
   {
+    "type": "snippet_link",
+    "named": true,
+    "fields": {
+      "language": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "language",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "composed",
+          "named": true
+        },
+        {
+          "type": "link_arrow",
+          "named": true
+        },
+        {
+          "type": "ref",
+          "named": true
+        },
+        {
+          "type": "url",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "snippet_slot",
     "named": true,
     "fields": {},
@@ -216,43 +258,11 @@
           "named": true
         },
         {
-          "type": "dash",
-          "named": true
-        },
-        {
-          "type": "empty_marker",
-          "named": true
-        },
-        {
-          "type": "frame",
-          "named": true
-        },
-        {
           "type": "label",
           "named": true
         },
         {
-          "type": "link_arrow",
-          "named": true
-        },
-        {
-          "type": "list_marker",
-          "named": true
-        },
-        {
-          "type": "quote",
-          "named": true
-        },
-        {
-          "type": "ref",
-          "named": true
-        },
-        {
-          "type": "url",
-          "named": true
-        },
-        {
-          "type": "word",
+          "type": "snippet_link",
           "named": true
         }
       ]
@@ -287,6 +297,10 @@
     "named": true
   },
   {
+    "type": "composed",
+    "named": true
+  },
+  {
     "type": "criterion",
     "named": true
   },
@@ -303,15 +317,11 @@
     "named": true
   },
   {
-    "type": "empty_marker",
-    "named": true
-  },
-  {
-    "type": "frame",
-    "named": true
-  },
-  {
     "type": "label",
+    "named": true
+  },
+  {
+    "type": "language",
     "named": true
   },
   {
@@ -337,5 +347,9 @@
   {
     "type": "word",
     "named": true
+  },
+  {
+    "type": "·",
+    "named": false
   }
 ]
