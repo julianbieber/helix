@@ -71,6 +71,10 @@
               {
                 "type": "SYMBOL",
                 "name": "snippet_slot"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "see_slot"
               }
             ]
           }
@@ -287,6 +291,55 @@
         }
       ]
     },
+    "see_slot": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC",
+              "value": 5,
+              "content": {
+                "type": "STRING",
+                "value": "see"
+              }
+            }
+          },
+          "named": true,
+          "value": "label"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "link_target"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_indented_nl"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "link_target"
+              }
+            ]
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_nl"
+        }
+      ]
+    },
+    "link_target": {
+      "type": "PATTERN",
+      "value": "\\S+"
+    },
     "snippet_slot": {
       "type": "SEQ",
       "members": [
@@ -488,6 +541,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "link"
+        },
+        {
+          "type": "SYMBOL",
           "name": "ref"
         },
         {
@@ -521,6 +578,17 @@
         "content": {
           "type": "PATTERN",
           "value": "https?:\\/\\/\\S+"
+        }
+      }
+    },
+    "link": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 5,
+        "content": {
+          "type": "PATTERN",
+          "value": "\\[\\[[^\\[\\]\\s]+\\]\\]"
         }
       }
     },
@@ -587,6 +655,19 @@
               {
                 "type": "SYMBOL",
                 "name": "sheet_line"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "sheet_see"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_indented_line"
+                },
+                "named": true,
+                "value": "sheet_line"
               }
             ]
           }
@@ -651,68 +732,154 @@
                 {
                   "type": "REPEAT",
                   "content": {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "url"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "ref"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "drawing"
-                      },
-                      {
-                        "type": "ALIAS",
-                        "content": {
-                          "type": "PATTERN",
-                          "value": "[^\\s|+\\/\\\\<>^=#←-⇿─-◿]+"
-                        },
-                        "named": true,
-                        "value": "word"
-                      }
-                    ]
+                    "type": "SYMBOL",
+                    "name": "_sheet_inline"
                   }
                 }
               ]
             },
             {
+              "type": "SYMBOL",
+              "name": "option_header"
+            },
+            {
               "type": "REPEAT1",
               "content": {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "url"
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "ref"
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "drawing"
-                  },
-                  {
-                    "type": "ALIAS",
-                    "content": {
-                      "type": "PATTERN",
-                      "value": "[^\\s|+\\/\\\\<>^=#←-⇿─-◿]+"
-                    },
-                    "named": true,
-                    "value": "word"
-                  }
-                ]
+                "type": "SYMBOL",
+                "name": "_sheet_inline"
               }
             }
           ]
         },
         {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_indented_nl"
+              },
+              {
+                "type": "REPEAT",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_sheet_inline"
+                }
+              }
+            ]
+          }
+        },
+        {
           "type": "SYMBOL",
           "name": "_nl"
+        }
+      ]
+    },
+    "_indented_line": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_indented_nl"
+              },
+              {
+                "type": "REPEAT",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_sheet_inline"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_nl"
+        }
+      ]
+    },
+    "sheet_see": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC",
+              "value": 7,
+              "content": {
+                "type": "PATTERN",
+                "value": "see[ \\t]{2,}"
+              }
+            }
+          },
+          "named": true,
+          "value": "label"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "link_target"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_indented_nl"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "link_target"
+              }
+            ]
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_nl"
+        }
+      ]
+    },
+    "_sheet_inline": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "url"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "link"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "ref"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "dash"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "drawing"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "[^\\s|+\\/\\\\<>^=#←-⇿─-◿]+"
+          },
+          "named": true,
+          "value": "word"
         }
       ]
     },
@@ -722,29 +889,19 @@
         "type": "PREC",
         "value": 6,
         "content": {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "looks like"
-            },
-            {
-              "type": "STRING",
-              "value": "cost per frame"
-            },
-            {
-              "type": "STRING",
-              "value": "jam-sized"
-            },
-            {
-              "type": "STRING",
-              "value": "bevy precedent"
-            },
-            {
-              "type": "STRING",
-              "value": "verdict"
-            }
-          ]
+          "type": "PATTERN",
+          "value": "[^\\s|]+( [^\\s|]+)*[ \\t]{2,}"
+        }
+      }
+    },
+    "option_header": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 7,
+        "content": {
+          "type": "PATTERN",
+          "value": "── [^\\r\\n]+ ──"
         }
       }
     },

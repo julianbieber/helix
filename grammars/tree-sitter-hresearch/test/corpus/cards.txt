@@ -191,7 +191,8 @@ verdict    | cheap        |                  |
       (word)
       (drawing))
     (sheet_line
-      (criterion)
+      (word)
+      (word)
       (drawing)
       (word)
       (ref)
@@ -239,22 +240,237 @@ question: how does a flow field work
       (drawing)
       (drawing)
       (drawing)
-      (drawing))
-    (sheet_line
+      (drawing)
       (drawing)
       (word)
       (drawing)
       (word)
       (drawing)
       (word)
-      (drawing))
-    (sheet_line
+      (drawing)
       (word)
       (word)
       (word)
       (word)
       (word)
       (ref))
+    (sheet_line
+      (ref)
+      (url))))
+
+================================================================================
+A card's see slot holds one link target per line, and items link inline
+================================================================================
+
+how do I spawn?  2026-09-24
+
+verdict  Spawn it.
+         Then read [[p/t/k/2026-09-24-make-it-static]]. [unsourced]
+how      1. Take Commands, see [[p/t/k/design/flap.md]] [1]
+         2. Call spawn on a long line that runs on
+            over a second line [1]
+see      p/t/k/design/flap.md
+         p/t/k/2026-09-24-make-it-static
+source   [1] https://x.rs/a
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (card
+    (card_header
+      (question
+        (word)
+        (word)
+        (word)
+        (word))
+      (date))
+    (slot
+      (label)
+      (word)
+      (word)
+      (word)
+      (word)
+      (link)
+      (word)
+      (ref))
+    (slot
+      (label)
+      (list_marker)
+      (word)
+      (word)
+      (word)
+      (link)
+      (ref)
+      (list_marker)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (ref))
+    (see_slot
+      (label)
+      (link_target)
+      (link_target))
+    (slot
+      (label)
+      (ref)
+      (url))))
+
+================================================================================
+A matrix has a free criterion per row and a block per option
+================================================================================
+
+question: which techniques exist to simulate water flow
+
+verdict         heightfield pipes — Start here: it is the cheapest that still
+                gives rivers, as [[p/t/k/2026-09-24-pipes]] shows.
+
+── heightfield pipes ──
+looks like      Rivers and pools. [1]
+precedent       [1]
+
+── SPH particles ──
+   with neighbour grids
+cost per frame  O(n log n) in the particle count,
+                for the neighbour search.
+precedent       none found
+
+see             p/t/k/design/water.md
+                p/t/k/2026-09-24-pipes
+
+[1] https://x.rs/a
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (sheet
+    (sheet_question
+      (label)
+      (question
+        (word)
+        (word)
+        (word)
+        (word)
+        (word)
+        (word)
+        (word)))
+    (sheet_line
+      (criterion)
+      (word)
+      (word)
+      (dash)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (link)
+      (word))
+    (sheet_line
+      (option_header))
+    (sheet_line
+      (criterion)
+      (word)
+      (word)
+      (word)
+      (ref))
+    (sheet_line
+      (criterion)
+      (ref))
+    (sheet_line
+      (option_header)
+      (word)
+      (word)
+      (word))
+    (sheet_line
+      (criterion)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word))
+    (sheet_line
+      (criterion)
+      (word)
+      (word))
+    (sheet_see
+      (label)
+      (link_target)
+      (link_target))
+    (sheet_line
+      (ref)
+      (url))))
+
+================================================================================
+A figure's caption links inline and its see row lists targets
+================================================================================
+
+question: how does a flow field steer many units
+
+    goal ──► cost  ──►  field
+     │                    │
+     ▼                    ▼
+    units read [[p/t/k/2026-09-24-field]] one cell [1]
+
+see      p/t/k/2026-09-24-field
+
+[1] https://x.rs/a
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (sheet
+    (sheet_question
+      (label)
+      (question
+        (word)
+        (word)
+        (word)
+        (word)
+        (word)
+        (word)
+        (word)
+        (word)))
+    (sheet_line
+      (word)
+      (drawing)
+      (word)
+      (drawing)
+      (word)
+      (drawing)
+      (drawing)
+      (drawing)
+      (drawing)
+      (word)
+      (word)
+      (link)
+      (word)
+      (word)
+      (ref))
+    (sheet_see
+      (label)
+      (link_target))
     (sheet_line
       (ref)
       (url))))

@@ -3,9 +3,10 @@
 (label) @keyword
 (criterion) @keyword
 (question) @markup.heading
+(option_header) @markup.heading
 (date) @constant
 
-(url) @markup.link.url
+[(url) (link) (link_target)] @markup.link.url
 (ref) @markup.link.label
 (quote) @string
 (list_marker) @markup.list.numbered

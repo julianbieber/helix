@@ -33,7 +33,7 @@ module.exports = grammar({
       seq(
         $.card_header,
         repeat($._nl),
-        repeat1(choice($.slot, $.breaks_slot, $.snippet_slot)),
+        repeat1(choice($.slot, $.breaks_slot, $.snippet_slot, $.see_slot)),
         repeat($._nl),
       ),
 
@@ -63,6 +63,15 @@ module.exports = grammar({
         seq($.dash, repeat(choice($.url, $.ref, alias(WORD, $.word)))),
       ),
 
+    see_slot: ($) =>
+      seq(
+        alias(token(prec(5, "see")), $.label),
+        $.link_target,
+        repeat(seq($._indented_nl, $.link_target)),
+        $._nl,
+      ),
+    link_target: ($) => WORD,
+
     snippet_slot: ($) =>
       seq(
         alias(token(prec(5, "snippet")), $.label),
@@ -87,6 +96,7 @@ module.exports = grammar({
     _inline: ($) =>
       choice(
         $.url,
+        $.link,
         $.ref,
         $.quote,
         $.list_marker,
@@ -94,13 +104,24 @@ module.exports = grammar({
         alias(WORD, $.word),
       ),
     url: ($) => token(prec(5, /https?:\/\/\S+/)),
+    link: ($) => token(prec(5, /\[\[[^\[\]\s]+\]\]/)),
     ref: ($) => token(prec(5, /\[(\d+|unsourced)\]/)),
     quote: ($) => token(prec(4, /"[^"\r\n]*"/)),
     list_marker: ($) => token(prec(5, /\d+\./)),
     dash: ($) => token(prec(5, "—")),
 
     sheet: ($) =>
-      seq($.sheet_question, repeat(choice($._nl, $.sheet_line))),
+      seq(
+        $.sheet_question,
+        repeat(
+          choice(
+            $._nl,
+            $.sheet_line,
+            $.sheet_see,
+            alias($._indented_line, $.sheet_line),
+          ),
+        ),
+      ),
     sheet_question: ($) =>
       seq(
         alias(token(prec(5, "question:")), $.label),
@@ -110,27 +131,33 @@ module.exports = grammar({
     sheet_line: ($) =>
       seq(
         choice(
-          seq(
-            $.criterion,
-            repeat(choice($.url, $.ref, $.drawing, alias(SHEET_WORD, $.word))),
-          ),
-          repeat1(choice($.url, $.ref, $.drawing, alias(SHEET_WORD, $.word))),
+          seq($.criterion, repeat($._sheet_inline)),
+          $.option_header,
+          repeat1($._sheet_inline),
         ),
+        repeat(seq($._indented_nl, repeat($._sheet_inline))),
         $._nl,
       ),
-    criterion: ($) =>
-      token(
-        prec(
-          6,
-          choice(
-            "looks like",
-            "cost per frame",
-            "jam-sized",
-            "bevy precedent",
-            "verdict",
-          ),
-        ),
+    _indented_line: ($) =>
+      seq(repeat1(seq($._indented_nl, repeat($._sheet_inline))), $._nl),
+    sheet_see: ($) =>
+      seq(
+        alias(token(prec(7, /see[ \t]{2,}/)), $.label),
+        $.link_target,
+        repeat(seq($._indented_nl, $.link_target)),
+        $._nl,
       ),
+    _sheet_inline: ($) =>
+      choice(
+        $.url,
+        $.link,
+        $.ref,
+        $.dash,
+        $.drawing,
+        alias(SHEET_WORD, $.word),
+      ),
+    criterion: ($) => token(prec(6, /[^\s|]+( [^\s|]+)*[ \t]{2,}/)),
+    option_header: ($) => token(prec(7, /── [^\r\n]+ ──/)),
     drawing: ($) => token(prec(1, DRAWING)),
   },
 });
