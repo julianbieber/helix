@@ -14,12 +14,19 @@ job; this grammar only recognises each line's shape well enough to colour it.
 Two file shapes, told apart by the first token:
 
 - **card** — the answer card: a `<question>  <date>` line, then one slot per
-  label (`verdict`, `how`, `snippet`, `breaks`, `source`) at the line start,
-  each continued on indented lines. Labels, the question, the date, `[n]` refs,
-  URLs and quotes are coloured, and each `snippet` line is a `code` node that
+  label (`verdict`, `how`, `snippet`, `breaks`, `see`, `source`) at the line
+  start, each continued on indented lines. Labels, the question, the date, `[n]`
+  refs, URLs and quotes are coloured, and each `snippet` line is a `code` node that
   `runtime/queries/hresearch/injections.scm` hands to the snippet's language.
 - **sheet** — the option matrix and the mechanism figure, which open with
-  `question:`. Criteria, refs, URLs and drawing characters are coloured.
+  `question:`. A row starting at the line start opens with its criterion: the
+  words before a run of two or more spaces, whatever the question named them. A
+  `── <option> ──` line opens an option's block. Indented lines — a row's
+  continuation, a figure's drawing and caption — never start a criterion.
+  Criteria, option headers, refs, URLs and drawing characters are coloured.
+
+Both shapes take links: a `see` slot or row lists one `link_target` per line, and
+an inline `[[<target>]]` is a `link`. Both are coloured as URLs.
 
 ## The snippet injection
 

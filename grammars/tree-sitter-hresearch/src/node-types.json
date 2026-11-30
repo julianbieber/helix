@@ -51,6 +51,10 @@
           "named": true
         },
         {
+          "type": "see_slot",
+          "named": true
+        },
+        {
           "type": "slot",
           "named": true
         },
@@ -81,6 +85,11 @@
     }
   },
   {
+    "type": "link_target",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "question",
     "named": true,
     "fields": {},
@@ -90,6 +99,25 @@
       "types": [
         {
           "type": "word",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "see_slot",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "label",
+          "named": true
+        },
+        {
+          "type": "link_target",
           "named": true
         }
       ]
@@ -110,6 +138,10 @@
         {
           "type": "sheet_question",
           "named": true
+        },
+        {
+          "type": "sheet_see",
+          "named": true
         }
       ]
     }
@@ -120,14 +152,26 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "criterion",
           "named": true
         },
         {
+          "type": "dash",
+          "named": true
+        },
+        {
           "type": "drawing",
+          "named": true
+        },
+        {
+          "type": "link",
+          "named": true
+        },
+        {
+          "type": "option_header",
           "named": true
         },
         {
@@ -165,6 +209,25 @@
     }
   },
   {
+    "type": "sheet_see",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "label",
+          "named": true
+        },
+        {
+          "type": "link_target",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "slot",
     "named": true,
     "fields": {},
@@ -178,6 +241,10 @@
         },
         {
           "type": "label",
+          "named": true
+        },
+        {
+          "type": "link",
           "named": true
         },
         {
@@ -325,11 +392,19 @@
     "named": true
   },
   {
+    "type": "link",
+    "named": true
+  },
+  {
     "type": "link_arrow",
     "named": true
   },
   {
     "type": "list_marker",
+    "named": true
+  },
+  {
+    "type": "option_header",
     "named": true
   },
   {
