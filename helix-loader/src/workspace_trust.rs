@@ -49,7 +49,7 @@ use globset::{Glob, GlobSet, GlobSetBuilder};
 use parking_lot::Mutex;
 use sha2::{Digest, Sha256};
 
-use crate::{data_dir, find_workspace, find_workspace_in};
+use crate::{data_dir, find_workspace, workspace_for};
 
 /// Checks whether a specific capability is trusted
 #[derive(Debug, Clone, Copy)]
@@ -255,7 +255,7 @@ impl WorkspaceTrust {
     pub fn query_for_file(&self, file: &Path, query: TrustQuery) -> TrustStatus {
         let workspace = file
             .parent()
-            .map(|dir| find_workspace_in(dir).0)
+            .map(workspace_for)
             .unwrap_or_else(|| find_workspace().0);
         self.query(&workspace, query)
     }

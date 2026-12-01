@@ -161,10 +161,6 @@ pub struct Document {
 
     path: Option<PathBuf>,
     relative_path: OnceLock<Option<PathBuf>>,
-    /// Lazily-computed workspace root for this document (the ancestor that contains a `.git` /
-    /// `.svn` / `.jj` / `.helix`). Avoids per-call `find_workspace_in` ancestor walks for hot
-    /// consumers like the statusline trust indicator, LSP launch, and DAP launch. Taken in
-    /// `set_path` so save-as recomputes.
     workspace_root: OnceLock<PathBuf>,
     encoding: &'static encoding::Encoding,
     has_bom: bool,
@@ -2116,15 +2112,15 @@ impl Document {
             .as_deref()
     }
 
-    /// The workspace root for this document — the nearest ancestor that contains a `.git`, `.svn`,
-    /// `.jj`, or `.helix`. Falls back to the current working directory's workspace when the
-    /// document has no path (scratch buffers). Lazily memoised on first call.
+    /// The workspace this document belongs to, as [`helix_loader::workspace_for`] resolves its
+    /// directory; the current working directory for a document with no path. Resolved once per
+    /// path, so a later change of working directory does not move it.
     pub fn workspace_root(&self) -> &Path {
         self.workspace_root
             .get_or_init(|| match self.path.as_deref() {
                 Some(p) => p
                     .parent()
-                    .map(|dir| helix_loader::find_workspace_in(dir).0)
+                    .map(helix_loader::workspace_for)
                     .unwrap_or_else(|| helix_loader::find_workspace().0),
                 None => helix_loader::find_workspace().0,
             })
