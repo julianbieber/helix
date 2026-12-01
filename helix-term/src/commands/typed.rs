@@ -4539,9 +4539,8 @@ fn complete_expansion_kind(content: &str, offset: usize) -> Vec<ui::prompt::Comp
     .collect()
 }
 
-fn current_workspace(cx: &compositor::Context) -> std::path::PathBuf {
-    let (_, doc) = current_ref!(cx.editor);
-    doc.workspace_root().to_path_buf()
+fn current_workspace() -> std::path::PathBuf {
+    helix_loader::find_workspace().0
 }
 
 /// Whether the currently focused document's workspace is trusted for git operations (gix
@@ -4566,7 +4565,7 @@ fn trust_workspace(
         return Ok(());
     }
 
-    let workspace = current_workspace(cx);
+    let workspace = current_workspace();
     cx.editor.workspace_trust.trust(&workspace);
 
     cx.editor.config_events.0.send(ConfigEvent::Refresh)?;
@@ -4583,7 +4582,7 @@ fn untrust_workspace(
         return Ok(());
     }
 
-    let workspace = current_workspace(cx);
+    let workspace = current_workspace();
     cx.editor.workspace_trust.untrust(&workspace);
     // Drop any workspace overrides that were merged into the live editor config while trust was
     // granted. Running LSPs are not stopped here (use `:lsp-stop` for that); this only handles
@@ -4601,7 +4600,7 @@ fn exclude_workspace(
         return Ok(());
     }
 
-    let workspace = current_workspace(cx);
+    let workspace = current_workspace();
     cx.editor.workspace_trust.exclude(&workspace);
     cx.editor.config_events.0.send(ConfigEvent::Refresh)?;
     Ok(())

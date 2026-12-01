@@ -263,6 +263,21 @@ pub fn find_workspace_in(dir: impl AsRef<Path>) -> (PathBuf, bool) {
     (dir.as_ref().to_owned(), true)
 }
 
+/// The workspace `dir` belongs to: the current working directory when `dir` is inside it, so
+/// that it matches the workspace whose `.helix/` config is loaded, and `dir` itself otherwise.
+/// Inside means by path components, with symlinks not resolved.
+pub fn workspace_for(dir: &Path) -> PathBuf {
+    workspace_under(&current_working_dir(), dir)
+}
+
+fn workspace_under(cwd: &Path, dir: &Path) -> PathBuf {
+    if dir.starts_with(cwd) {
+        cwd.to_owned()
+    } else {
+        dir.to_owned()
+    }
+}
+
 fn default_config_file() -> PathBuf {
     config_dir().join("config.toml")
 }
@@ -272,6 +287,36 @@ fn ensure_parent_dir(path: &Path) {
         if !parent.exists() {
             std::fs::create_dir_all(parent).ok();
         }
+    }
+}
+
+#[cfg(test)]
+mod workspace_tests {
+    use super::workspace_under;
+    use std::path::Path;
+
+    #[test]
+    fn dir_under_cwd_belongs_to_cwd() {
+        let cwd = Path::new("/home/u/proj");
+        assert_eq!(workspace_under(cwd, cwd), cwd);
+        assert_eq!(
+            workspace_under(cwd, Path::new("/home/u/proj/assets/shaders")),
+            cwd
+        );
+    }
+
+    #[test]
+    fn dir_outside_cwd_is_its_own_workspace() {
+        let cwd = Path::new("/home/u/proj");
+        assert_eq!(workspace_under(cwd, Path::new("/etc")), Path::new("/etc"));
+        assert_eq!(
+            workspace_under(cwd, Path::new("/home/u/project2")),
+            Path::new("/home/u/project2")
+        );
+        assert_eq!(
+            workspace_under(cwd, Path::new("/home/u")),
+            Path::new("/home/u")
+        );
     }
 }
 
