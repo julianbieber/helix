@@ -12,7 +12,7 @@ async fn forward_delete_closes_completion() -> anyhow::Result<()> {
         &mut app,
         vec![
             (
-                Some("4li<C-x>"),
+                Some("4#i<C-x>"),
                 Some(&|app| assert!(app.editor.last_completion.is_some())),
             ),
             (
