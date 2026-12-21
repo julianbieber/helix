@@ -19,13 +19,15 @@ pub fn ts_lang_support(feat: TsFeature) -> Vec<String> {
         .collect()
 }
 
-// naive implementation, but suffices for our needs
+/// Symlinks are not followed, so the result does not depend on whether their
+/// targets exist on this machine.
 pub fn find_files(dir: &Path, filename: &str) -> Vec<PathBuf> {
     std::fs::read_dir(dir)
         .unwrap()
         .filter_map(|entry| {
-            let path = entry.ok()?.path();
-            if path.is_dir() {
+            let entry = entry.ok()?;
+            let path = entry.path();
+            if entry.file_type().ok()?.is_dir() {
                 Some(find_files(&path, filename))
             } else if path.file_name()?.to_string_lossy() == filename {
                 Some(vec![path])
