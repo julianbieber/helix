@@ -1,12 +1,16 @@
 # Build and install this Helix fork, its grammars and its config on the current machine.
 #
 # The checkout is the only source: `languages.toml` here is the config, and
-# `grammars/` holds the tree-sitter grammars it adds. `~/.config/helix/languages.toml`
-# is an output — edit this checkout and re-run `just install-config`.
+# `grammars/` holds the tree-sitter grammars it adds; one kept in another repo is
+# fetched at a pinned revision. `~/.config/helix/languages.toml` is an output — edit
+# this checkout and re-run `just install-config`.
 
 CFG := env('XDG_CONFIG_HOME', env('HOME') / '.config') / 'helix'
 
 GRAMMARS := 'hmml hstruct hresearch'
+
+SKILL_REPO := 'git@github.com:julianbieber/aimless.git'
+SKILL_REV := '86798aaf49b854eb90b1f3877e4024b960a56430'
 
 # List the recipes
 default:
@@ -19,7 +23,7 @@ install: build install-config grammars
 build:
     HELIX_DISABLE_AUTO_GRAMMAR_BUILD=1 cargo install --path helix-term --locked
 
-# Copy languages.toml to the config dir, declaring this checkout's grammars by absolute path, and link the runtime
+# Copy languages.toml to the config dir, declaring the grammars this fork adds, and link the runtime
 install-config:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -32,6 +36,7 @@ install-config:
         for g in {{GRAMMARS}}; do
             printf '\n[[grammar]]\nname = "%s"\nsource = { path = "%s/grammars/tree-sitter-%s" }\n' "$g" "$root" "$g"
         done
+        printf '\n[[grammar]]\nname = "skill"\nsource = { git = "%s", rev = "%s", subpath = "tree-sitter-skill" }\n' "{{SKILL_REPO}}" "{{SKILL_REV}}"
     } > "$target.tmp"
     mv "$target.tmp" "$target"
     echo "installed $target"
