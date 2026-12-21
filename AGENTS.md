@@ -148,6 +148,12 @@ installs the config and builds the grammars.
   Their `[[grammar]]` entries are *not* in `languages.toml`: `helix-loader`
   resolves a local grammar path relative to the working directory, so
   `install-config` appends them with this checkout's absolute path.
+- **The `skill` grammar and its queries live in the private repo `aimless`**, not
+  here. `install-config` appends its `[[grammar]]` entry too, as an SSH git source
+  pinned by `SKILL_REV` in the `justfile`: in `languages.toml` it would fail every
+  build without access to that repo, CI included. `runtime/queries/skill` is a
+  symlink into the fetched source, so it dangles until `just grammars` has run. A
+  grammar change in `aimless` needs a new `SKILL_REV`.
 - **Queries for those languages live only in `runtime/queries/<lang>/`.** Each
   grammar's `tree-sitter.json` points there rather than keeping a second copy.
 - **`just build` sets `HELIX_DISABLE_AUTO_GRAMMAR_BUILD=1`.** The automatic grammar

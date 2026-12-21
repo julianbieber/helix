@@ -12,6 +12,7 @@ mml-lsp = { command = "mml-lsp" }
 orac-lsp = { command = "orac-lsp" }
 hobby-mml-lsp = { command = "hobby-mml-lsp" }
 hobby-struct-lsp = { command = "hobby-struct-lsp" }
+skill-lsp = { command = "skill-lsp" }
 claude-skills-lsp = { command = "claude-skills-lsp" }
 ada-gpr-language-server = {command = "ada_language_server", args = ["--language-gpr"]}
 ada-language-server = { command = "ada_language_server" }
@@ -5763,3 +5764,15 @@ scope = "source.hresearch"
 injection-regex = "hresearch"
 file-types = ["hresearch"]
 language-servers = ["hobby-research-lsp"]
+
+# The class skill files of the game aimless. Grammar and queries live in that
+# private repo: `just install-config` declares the grammar, and
+# runtime/queries/skill resolves once `hx --grammar fetch` has fetched it. The
+# server is installed by `just install-skill-lsp` there.
+[[language]]
+name = "skill"
+scope = "source.skill"
+injection-regex = "skill"
+file-types = ["skill"]
+indent = { tab-width = 2, unit = "  " }
+language-servers = ["skill-lsp"]

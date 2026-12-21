@@ -270,6 +270,7 @@
 | scss | ✓ |  | ✓ |  | ✓ | `vscode-css-language-server` |
 | sgf | ✓ | ✓ | ✓ |  |  |  |
 | shellcheckrc | ✓ | ✓ |  |  |  |  |
+| skill |  |  |  |  |  | `skill-lsp` |
 | slang | ✓ | ✓ | ✓ |  |  | `slangd` |
 | slint | ✓ | ✓ | ✓ |  |  | `slint-lsp` |
 | slisp | ✓ |  |  | ✓ |  |  |
